@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyect Neo - Planes</title>
+
+<link rel="icon" href="https://m.media-amazon.com/images/I/51Lp2py+dPL.png">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:#DEAA6D;
+}
+
+.menu{
+display:flex;
+justify-content:center;
+background:#2f3740;
+}
+
+.menu a{
+color:#fff;
+text-decoration:none;
+padding:18px 22px;
+font-weight:bold;
+transition:.3s;
+}
+
+.menu a:hover{
+background:#3d4650;
+}
+
+.menu .activo{
+background:#C8882E;
+color:#000;
+}
+
+.titulo{
+text-align:center;
+font-size:40px;
+margin:30px 0 10px;
+}
+
+.subtitulo{
+text-align:center;
+font-size:32px;
+margin:40px 0 10px;
+font-weight:bold;
+}
+
+.linea{
+text-align:center;
+font-size:30px;
+color:#C8882E;
+margin-bottom:20px;
+}
+
+.container{
+display:flex;
+flex-wrap:wrap;
+gap:20px;
+justify-content:center;
+padding:20px;
+}
+
+.card{
+background:#EDD2B2;
+width:270px;
+padding:20px;
+border-radius:12px;
+text-align:center;
+box-shadow:0 4px 10px rgba(0,0,0,.08);
+}
+
+.old{
+color:gray;
+text-decoration:line-through;
+font-size:22px;
+}
+
+.price{
+color:red;
+font-size:32px;
+font-weight:bold;
+margin:10px 0;
+}
+
+button{
+background:#DB9139;
+color:white;
+border:none;
+padding:12px 20px;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+}
+
+input[type=range]{
+width:100%;
+}
+</style>
+</head>
+<body>
+
+<nav class="menu">
+<a href="inicio.html">Inicio</a>
+<a href="#"class="activo">Planes</a>
+<a href="contacto.html">Contacto</a>
+</nav>
+
+<div class="subtitulo">Selecciona tu tipo de Plan</div>
+
+<div class="container">
+
+<div class="card">
+<h3>Básico 10K</h3>
+<div class="price">$130</div>
+<button onclick="seleccionar('Básico 10K','$130')">Seleccionar</button>
+</div>
+
+<div class="card">
+<h3>Plan 25K</h3>
+<div class="price">$450</div>
+
+<button onclick="seleccionar('Plan 25K','$250')">Seleccionar</button>
+</div>
+
+<div class="card">
+<h3>Semestral 50K</h3>
+<div class="price">$550</div>
+<button onclick="seleccionar('Semestral 50K','$550')">Seleccionar</button>
+</div>
+
+<div class="card">
+<h3>Plan Personalizado</h3>
+
+<p><b id="milTexto">1,000 puntos</b></p>
+<input type="range" min="1" max="100" value="1" id="sliderMil" oninput="actualizarMil()">
+<div class="price" id="precioMil">$20</div>
+<p>por cada 1k puntos son 20</p>
+
+<button onclick="seleccionarPersonalizado()">Seleccionar</button>
+</div>
+
+</div>
+
+<div class="subtitulo">Exámenes</div>
+
+<div class="container">
+
+<div class="card">
+<h3>Examen Individual</h3>
+<div class="price" id="precioMil">$30</div>
+<button onclick="seleccionar('Examen Individual','$30')">Seleccionar</button>
+</div>
+
+<div class="card">
+<h3>Certificación</h3>
+<div class="price" id="precioMil">$70</div>
+<button onclick="seleccionar('Certificación','$70')">Seleccionar</button>
+</div>
+
+</div>
+
+<script>
+function seleccionar(plan,precio){
+localStorage.setItem("plan",plan);
+localStorage.setItem("precio",precio);
+window.location.href="contacto.html";
+}
+
+function actualizarMil(){
+let valor=document.getElementById("sliderMil").value;
+let puntos=valor*1000;
+let precio=valor*20;
+
+document.getElementById("milTexto").innerText=
+puntos.toLocaleString()+" puntos";
+
+document.getElementById("precioMil").innerText=
+"$"+precio;
+}
+
+function seleccionarPersonalizado(){
+let valor=document.getElementById("sliderMil").value;
+let puntos=valor*1000;
+let precio=valor*20;
+
+seleccionar(
+"Plan Personalizado "+puntos.toLocaleString()+" puntos",
+"$"+precio
+);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contacto</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:#efefef;
+}
+
+/* MENU */
+.menu{
+display:flex;
+justify-content:center;
+background:#2f3740;
+}
+
+.menu a{
+color:#fff;
+text-decoration:none;
+padding:18px 22px;
+font-weight:bold;
+transition:.3s;
+}
+
+.menu a:hover{
+background:#3d4650;
+}
+
+.menu .activo{
+background:#1ed14b;
+color:#000;
+}
+
+/* FORMULARIO */
+.formulario{
+max-width:650px;
+background:white;
+margin:30px auto;
+padding:30px;
+border-radius:15px;
+box-shadow:0 4px 10px rgba(0,0,0,.08);
+}
+
+input,select{
+width:100%;
+padding:12px;
+margin:8px 0 15px;
+border-radius:8px;
+border:1px solid #ccc;
+box-sizing:border-box;
+}
+
+button{
+width:100%;
+background:#20c54a;
+color:white;
+border:none;
+padding:15px;
+font-size:18px;
+border-radius:10px;
+cursor:pointer;
+font-weight:bold;
+}
+
+button:hover{
+background:#18a63c;
+}
+
+.comentario{
+color:red;
+font-size:32px;
+font-weight:bold;
+margin:10px 0;
+}
+
+</style>
+</head>
+<body>
+
+<nav class="menu">
+<a href="inicio.html">Inicio</a>
+<a href="paquetes.html">Planes</a>
+<a href="#" class="activo">Contacto</a>
+</nav>
+
+<form class="formulario" onsubmit="enviarWhatsApp(event)">
+
+<h2>Formulario de Pedido</h2>
+
+<label>Paquete:</label>
+<input type="text" id="plan" readonly>
+
+<label>Precio:</label>
+<input type="text" id="precio" readonly>
+
+<label>Nivel:</label>
+<select id="nivel">
+<option>Pre-A1</option>
+<option>A1</option>
+<option>A1+</option>
+<option>A2</option>
+<option>A2+</option>
+<option>B1</option>
+</select>
+
+<label>Fecha:</label>
+<input type="date" id="fecha">
+
+<label>Nombre:</label>
+<input type="text" id="nombre" required>
+
+<label>Correo:</label>
+<input type="email" id="correo" required>
+
+<label>Contraseña:</label>
+<input type="password" id="contra" required>
+
+<label>Método de Pago:</label>
+<select id="pago">
+<option>Efectivo</option>
+</select>
+
+<button type="submit">Enviar Pedido</button>
+
+</form>
+
+<script>
+document.getElementById("plan").value =
+localStorage.getItem("plan");
+
+document.getElementById("precio").value =
+localStorage.getItem("precio");
+
+if(localStorage.getItem("plan")==null){
+alert("Primero selecciona un paquete");
+window.location.href="paquetes.html";
+}
+
+function enviarWhatsApp(e){
+e.preventDefault();
+
+let plan=document.getElementById("plan").value;
+let precio=document.getElementById("precio").value;
+let nivel=document.getElementById("nivel").value;
+let fecha=document.getElementById("fecha").value;
+let nombre=document.getElementById("nombre").value;
+let correo=document.getElementById("correo").value;
+let contra=document.getElementById("contra").value;
+let pago=document.getElementById("pago").value;
+
+let mensaje=`Hola, Quiero contratar:
+
+Plan: ${plan}
+Precio: ${precio}
+Nivel: ${nivel}
+Fecha: ${fecha}
+Nombre: ${nombre}
+Correo: ${correo}
+Contraseña: ${contra}
+Pago: ${pago}`;
+
+let url="https://wa.me/524531706699?text="+encodeURIComponent(mensaje);
+
+window.open(url,"_blank");
+}
+</script>
+
+</body>
+</html>
